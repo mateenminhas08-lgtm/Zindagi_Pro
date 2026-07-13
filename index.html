@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="morning" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Zindagi_Pro</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ZindagiPro">
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/Hpdcr3Xy/image.jpg">
+  <link rel="apple-touch-icon" href="https://i.ibb.co/Hpdcr3Xy/image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="app-header" class="app-header">
+    <div class="header-left">
+      <img src="https://i.ibb.co/Hpdcr3Xy/image.jpg" alt="Mateen" class="header-avatar">
+      <span class="header-title">Zindagi_Pro</span>
+    </div>
+    <div class="header-right">
+      <button id="lang-toggle" class="header-btn" aria-label="Toggle Language">اردو</button>
+      <button id="mic-btn" class="header-btn" aria-label="Voice Input"><i class="fas fa-microphone"></i></button>
+      <span id="theme-dot" class="theme-dot"></span>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <section id="view-home" class="view active"></section>
+    <section id="view-tasks" class="view"></section>
+    <section id="view-schedule" class="view"></section>
+    <section id="view-courses" class="view"></section>
+    <section id="view-braindump" class="view"></section>
+    <section id="view-notes" class="view"></section>
+    <section id="view-reports" class="view"></section>
+    <section id="view-nudge" class="view"></section>
+    <section id="view-settings" class="view"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home">
+      <i class="fas fa-house"></i>
+      <span data-translate="nav_home">Home</span>
+    </button>
+    <button class="nav-btn" data-view="tasks">
+      <i class="fas fa-check-double"></i>
+      <span data-translate="nav_tasks">Tasks</span>
+    </button>
+    <button class="nav-btn" data-view="schedule">
+      <i class="fas fa-calendar-days"></i>
+      <span data-translate="nav_schedule">Schedule</span>
+    </button>
+    <button class="nav-btn" data-view="courses">
+      <i class="fas fa-book-open"></i>
+      <span data-translate="nav_courses">Courses</span>
+    </button>
+    <button class="nav-btn" id="nav-more" data-view="more">
+      <i class="fas fa-grip"></i>
+      <span data-translate="nav_more">More</span>
+    </button>
+  </nav>
+
+  <div id="more-menu" class="more-menu">
+    <div class="more-menu-inner">
+      <button class="more-item" data-view="braindump">
+        <i class="fas fa-brain"></i>
+        <span data-translate="nav_braindump">Brain Dump</span>
+      </button>
+      <button class="more-item" data-view="notes">
+        <i class="fas fa-note-sticky"></i>
+        <span data-translate="nav_notes">Notes</span>
+      </button>
+      <button class="more-item" data-view="reports">
+        <i class="fas fa-chart-pie"></i>
+        <span data-translate="nav_reports">Reports</span>
+      </button>
+      <button class="more-item" data-view="nudge">
+        <i class="fas fa-bolt"></i>
+        <span data-translate="nav_nudge">Nudge Mode</span>
+      </button>
+      <button class="more-item" data-view="settings">
+        <i class="fas fa-gear"></i>
+        <span data-translate="nav_settings">Settings</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <div id="namaz-overlay" class="namaz-overlay">
+    <div id="namaz-content" class="namaz-content"></div>
+  </div>
+
+  <div id="voice-panel" class="voice-panel">
+    <div class="voice-panel-inner">
+      <div class="voice-header">
+        <span class="voice-title"><i class="fas fa-microphone"></i> <span data-translate="voice_listening">Listening...</span></span>
+        <button id="voice-stop" class="voice-stop-btn"><i class="fas fa-stop"></i></button>
+      </div>
+      <div class="voice-bars">
+        <span class="vbar"></span><span class="vbar"></span><span class="vbar"></span>
+        <span class="vbar"></span><span class="vbar"></span><span class="vbar"></span><span class="vbar"></span>
+      </div>
+      <div id="voice-transcript" class="voice-transcript"></div>
+      <div id="voice-hint" class="voice-hint"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
