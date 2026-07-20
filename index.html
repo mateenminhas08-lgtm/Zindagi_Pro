@@ -314,21 +314,64 @@ a{text-decoration:none;color:inherit}
 .cc-prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--pri),var(--acc));transition:width .3s}
 
 /* Notes */
-.note-card{background:var(--srf);border:1px solid var(--brd);border-radius:var(--r-lg);padding:var(--sp4);margin-bottom:var(--sp3);position:relative;cursor:pointer;transition:transform var(--t-fast)}
+.note-type-colors{--nt-pinned:#f59e0b;--nt-code:#1e293b;--nt-short:#8b5cf6;--nt-concept:#eab308;--nt-resource:#3b82f6;--nt-thought:#ec4899;--nt-list:#22c55e}
+.notes-filter-row{display:flex;gap:var(--sp2);overflow-x:auto;padding-bottom:var(--sp3);scrollbar-width:none}
+.notes-filter-row::-webkit-scrollbar{display:none}
+.nf-chip{padding:var(--sp1) var(--sp3);border-radius:var(--r-full);background:var(--srf);border:1px solid var(--brd);font-size:.72rem;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:3px;color:var(--tx2)}
+.nf-chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.note-card{background:var(--srf);border:1px solid var(--brd);border-radius:var(--r-lg);overflow:hidden;margin-bottom:var(--sp3);position:relative;cursor:pointer;transition:transform var(--t-fast)}
 .note-card:active{transform:scale(.98)}
-.note-card h4{font-weight:700;font-size:.9rem;margin-bottom:var(--sp1)}
-.note-card p{font-size:.78rem;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.note-card .nt-time{font-size:.66rem;color:var(--txm);margin-top:var(--sp2)}
+.note-card.pinned{border-color:var(--gold)}
+.note-card.pinned::after{content:'📌';position:absolute;top:8px;right:8px;font-size:.7rem}
+.nc-strip{height:5px}
+.nc-body{padding:var(--sp3) var(--sp4)}
+.nc-type{display:flex;align-items:center;gap:4px;font-size:.62rem;font-weight:700;color:var(--txm);margin-bottom:var(--sp1);text-transform:uppercase;letter-spacing:.4px}
+.note-card h4{font-weight:700;font-size:.88rem;margin-bottom:var(--sp1);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note-card p{font-size:.76rem;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.nc-tags{display:flex;gap:var(--sp1);flex-wrap:wrap;margin-top:var(--sp2)}
+.nc-tag{font-size:.58rem;padding:1px 6px;border-radius:var(--r-full);background:var(--srf2);color:var(--txm);font-weight:600}
+.nc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:var(--sp2);padding-top:var(--sp2);border-top:1px solid var(--brd)}
+.nc-footer .nc-date{font-size:.62rem;color:var(--txm)}
+.nc-footer .nc-actions{display:flex;gap:var(--sp1)}
+.nc-footer .nc-actions button{width:24px;height:24px;border-radius:50%;font-size:.62rem;color:var(--txm);display:flex;align-items:center;justify-content:center}
+.note-card.type-code .nc-body{background:#1e293b}
+.note-card.type-code h4,.note-card.type-code p{color:#e2e8f0}
+.n-toolbar{display:flex;gap:var(--sp1);padding:var(--sp2);background:var(--srf2);border-radius:var(--r-md);margin-bottom:var(--sp2);flex-wrap:wrap}
+.n-toolbar button{width:32px;height:32px;border-radius:var(--r-sm);font-size:.82rem;color:var(--tx2);display:flex;align-items:center;justify-content:center;background:transparent;transition:all var(--t-fast)}
+.n-toolbar button:active{background:var(--pri);color:#fff}
+.n-toolbar .sep{width:1px;background:var(--brd);margin:4px 2px}
+.tags-input{display:flex;flex-wrap:wrap;gap:var(--sp1);padding:var(--sp2);border:1px solid var(--brd);border-radius:var(--r-md);background:var(--srf2);min-height:36px;align-items:center}
+.tags-input .tag-item{display:flex;align-items:center;gap:2px;padding:2px 8px;border-radius:var(--r-full);background:var(--pri);color:#fff;font-size:.7rem;font-weight:600}
+.tags-input .tag-item button{color:#fff;font-size:.65rem}
+.tags-input input{border:none;background:transparent;font-size:.82rem;color:var(--tx1);outline:none;flex:1;min-width:60px;padding:2px}
 
 /* Saved Videos */
-.sv-card{display:flex;gap:var(--sp3);padding:var(--sp3);background:var(--srf);border:1px solid var(--brd);border-radius:var(--r-md);margin-bottom:var(--sp2);align-items:center}
-.sv-thumb{width:72px;height:42px;border-radius:var(--r-sm);background:var(--brd);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.sv-filters{display:flex;gap:var(--sp2);overflow-x:auto;padding-bottom:var(--sp3);scrollbar-width:none;margin-bottom:var(--sp3)}
+.sv-filters::-webkit-scrollbar{display:none}
+.sv-card{background:var(--srf);border:1px solid var(--brd);border-radius:var(--r-lg);margin-bottom:var(--sp3);overflow:hidden;position:relative}
+.sv-card-strip{height:4px}
+.sv-card-body{display:flex;gap:var(--sp3);padding:var(--sp3) var(--sp4);align-items:center}
+.sv-thumb{width:80px;height:50px;border-radius:var(--r-sm);background:var(--brd);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .sv-thumb img{width:100%;height:100%;object-fit:cover}
-.sv-thumb .sv-pi{font-size:1.3rem}
+.sv-thumb .sv-pi{font-size:1.5rem}
 .sv-info{flex:1;min-width:0}
-.sv-info h5{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sv-info p{font-size:.65rem;color:var(--txm)}
-.sv-actions button{width:28px;height:28px;border-radius:50%;background:var(--srf2);font-size:.7rem;display:flex;align-items:center;justify-content:center}
+.sv-info h5{font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.sv-info p{font-size:.68rem;color:var(--txm);line-height:1.3}
+.sv-info .sv-plat{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:var(--r-full);font-size:.58rem;font-weight:700;margin-right:4px}
+.sv-plat-yt{background:#fee2e2;color:#dc2626}
+.sv-plat-ig{background:linear-gradient(45deg,#fef3c7,#fce7f3);color:#be185d}
+.sv-plat-tt{background:#1e293b;color:#e2e8f0}
+.sv-plat-fb{background:#dbeafe;color:#2563eb}
+.sv-plat-tw{background:#dbeafe;color:#1d9bf0}
+.sv-plat-other{background:var(--srf2);color:var(--txm)}
+.sv-actions{display:flex;gap:var(--sp1);flex-shrink:0}
+.sv-actions button{width:30px;height:30px;border-radius:50%;background:var(--srf2);font-size:.72rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--brd);transition:all var(--t-fast)}
+.sv-actions button:active{transform:scale(.9)}
+.sv-card-meta{display:flex;gap:var(--sp2);flex-wrap:wrap;padding:0 var(--sp4) var(--sp3);align-items:center}
+.sv-card-meta span{font-size:.62rem;color:var(--txm)}
+.sv-note{font-size:.72rem;color:var(--tx2);padding:0 var(--sp4) var(--sp3);font-style:italic}
+.sv-add-section{background:var(--srf);border:1px solid var(--brd);border-radius:var(--r-lg);padding:var(--sp4);margin-bottom:var(--sp4)}
+.sv-add-section h4{font-size:.88rem;font-weight:700;margin-bottom:var(--sp3)}
 
 /* Reports */
 .rpt-card{background:var(--srf);border:1px solid var(--brd);border-radius:var(--r-lg);padding:var(--sp4);margin-bottom:var(--sp3)}
@@ -587,15 +630,29 @@ function applyLang(){const p=gPrefs(),l=p.language;document.documentElement.setA
 function toggleLang(){const p=gPrefs();p.language=p.language==='en'?'ur':'en';sSet('zp_prefs',p);applyLang();renderCur()}
 
 /* ===== GROQ AI ===== */
-function groqConfig(){return{endpoint:'https://api.groq.com/openai/v1/chat/completions',models:['llama-3.3-70b-versatile','llama-3.1-8b-instant','mixtral-8x7b-32768']}}
-async function callGroq(apiKey,messages,maxT=500){const cfg=groqConfig();for(const m of cfg.models){try{const r=await fetch(cfg.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},body:JSON.stringify({model:m,messages,max_tokens:maxT,temperature:.7})});if(r.ok){const d=await r.json();return{ok:true,reply:d.choices?.[0]?.message?.content||'',model:m}}let em='Error '+r.status;try{const ed=await r.json();em=ed.error?.message||em}catch{}if(r.status===401)return{ok:false,error:'🔑 Invalid API key'};if(r.status===429)return{ok:false,error:'⏳ Rate limited — wait'};if(r.status===404||em.includes('model'))continue;return{ok:false,error:em}}catch(e){return{ok:false,error:'🌐 Network error'}}}return{ok:false,error:'❌ No working model'}}
+function groqConfig(){return{endpoint:'https://api.groq.com/openai/v1/chat/completions',models:['llama3-8b-8192','llama-3.3-70b-versatile','llama-3.1-8b-instant','mixtral-8x7b-32768']}}
+async function callGroq(apiKey,messages,maxT=500){
+const cfg=groqConfig();const isUr=gPrefs().language==='ur';
+for(const m of cfg.models){try{
+const r=await fetch(cfg.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},body:JSON.stringify({model:m,messages,max_tokens:maxT,temperature:.7})});
+if(r.ok){const d=await r.json();return{ok:true,reply:d.choices?.[0]?.message?.content||'',model:m}}
+let em='Error '+r.status;try{const ed=await r.json();em=ed.error?.message||em}catch{}
+if(r.status===401)return{ok:false,error:isUr?'🔑 غلط API کلید — سیٹنگز چیک کریں':'🔑 Invalid API key — check Settings'};
+if(r.status===429)return{ok:false,error:isUr?'⏳ بہت زیادہ درخواستیں — تھوڑا انتظار کریں':'⏳ Rate limited — wait a moment'};
+if(r.status===403)return{ok:false,error:isUr?'🚫 رسائی ممنوع — API کلید کی اجازت چیک کریں':'🚫 Access forbidden — check key permissions'};
+if(r.status===404||em.includes('model')||em.includes('decommissioned'))continue;
+return{ok:false,error:em}
+}catch(e){return{ok:false,error:isUr?'🌐 انٹرنیٹ کنکشن چیک کریں':'🌐 Network error — check internet'}}}
+return{ok:false,error:isUr?'❌ کوئی ماڈل کام نہیں کر رہا':'❌ No working model found'}
+}
 
 async function sendGrok(){
   const inp=document.getElementById('grok-input'),area=document.getElementById('grok-resp-area');
   if(!inp||!area)return;const msg=inp.value.trim();if(!msg)return;
   const p=gPrefs(),key=p.grokApiKey?.trim()||'';
-  if(!key){area.innerHTML='<div class="grok-resp"><button class="g-close" onclick="this.parentElement.remove()">&times;</button><p>⚠️ No API key. Settings → Groq AI → <a href="https://console.groq.com/keys" target="_blank" style="color:var(--pri)">Get key</a></p></div>';return}
-  area.innerHTML='<div class="grok-resp"><p>🤖 Thinking...</p></div>';inp.value='';
+  const isUr=p.language==='ur';
+  if(!key){area.innerHTML=`<div class="grok-resp"><button class="g-close" onclick="this.parentElement.remove()">&times;</button><p>⚠️ ${isUr?'API کلید نہیں ملی۔ سیٹنگز → Groq AI →':'No API key. Settings → Groq AI →'} <a href="https://console.groq.com/keys" target="_blank" style="color:var(--pri)">${isUr?'کلید حاصل کریں':'Get key'}</a></p></div>`;return}
+  area.innerHTML=`<div class="grok-resp"><p>🤖 ${isUr?'سوچ رہا ہے...':'Thinking...'}</p></div>`;inp.value='';
   const tasks=sGet('zp_tasks',[]),today=tasks.filter(t=>isTaskForToday(t)),done=today.filter(t=>t.completed).length;
   const theme=getThemeForDay(new Date().getDay());
   const sys=`You are an AI assistant for Mateen Haider Minhas — Pakistani student learning AI, Web Dev, Python, Graphic Design. Prays 5 daily. Tutor Faheem 6PM. Football 7PM. Focus 7-9AM & 9-10PM. Building brand. Date: ${new Date().toLocaleDateString()}. Time: ${new Date().toLocaleTimeString()}. Tasks: ${done}/${today.length} done. Theme: ${theme.name}. Stuck tasks: ${tasks.filter(t=>t.type==='stuck'&&!t.completed).length}. Respond in ${p.language==='ur'?'Urdu':'English'}. Be brief, actionable.`;
@@ -744,10 +801,20 @@ if(upcoming.length>0){
 }
 
 // Daily 4
-html+=`<div class="stag" style="animation-delay:350ms"><div class="sec-hdr"><h2>🎯 Daily 4</h2><span class="badge">${d4Done}/${d4Tasks.length}</span></div><div class="d4-list">`;
+const allD4Done=d4Tasks.length>0&&d4Tasks.every(tk=>{const s=d4State.tasks[tk.id];return s&&s.checked&&s.locked});
+html+=`<div class="stag" style="animation-delay:350ms"><div class="sec-hdr"><h2>🎯 Today's Non-Negotiables</h2><div style="display:flex;align-items:center;gap:var(--sp2)"><span class="badge">${d4Done}/${d4Tasks.length} done</span><button class="add-btn" onclick="openD4AddModal()"><i class="fas fa-plus"></i> Add</button></div></div><div class="d4-list">`;
 d4Tasks.forEach(tk=>{const st=d4State.tasks[tk.id]||{checked:false,locked:false};
-html+=`<div class="d4-card ${st.checked?'done':''}" data-id="${tk.id}"><div class="d4-strip" style="background:linear-gradient(90deg,${catColor(tk.category)},var(--acc))"></div><div class="d4-body"><span class="d4-emoji">${tk.icon}</span><div class="d4-info"><h4>${tk.title}</h4><p>${tk.time?fmt12(tk.time):''}</p></div><button class="d4-chk ${st.checked?'on':''} ${st.locked?'locked':''}" onclick="toggleD4('${tk.id}')">${st.locked?'<i class="fas fa-lock"></i>':'<i class="fas fa-check"></i>'}</button></div></div>`});
-html+=`</div><button class="save-btn primary" ${d4Done===0?'disabled':''} onclick="saveD4()">Save Progress</button></div>`;
+html+=`<div class="d4-card ${st.checked?'done':''}" data-id="${tk.id}">
+<div class="d4-strip" style="background:linear-gradient(90deg,${catColor(tk.category)},var(--acc))"></div>
+<button class="d4-menu" onclick="event.stopPropagation();toggleD4Menu('${tk.id}',this)">⋮</button>
+<div class="d4-body">
+<span class="d4-emoji">${tk.icon}</span>
+<div class="d4-info"><h4>${tk.title}</h4><p>${tk.time?fmt12(tk.time):''}${tk.notes?' • '+tk.notes.substring(0,25):''}</p></div>
+<button class="d4-chk ${st.checked?'on':''} ${st.locked?'locked':''}" onclick="event.stopPropagation();toggleD4('${tk.id}')">${st.locked?'<i class="fas fa-lock"></i>':'<i class="fas fa-check"></i>'}</button>
+</div></div>`});
+html+=`</div><button class="save-btn primary" ${d4Done===0?'disabled':''} onclick="saveD4()">Save Today's Progress</button>`;
+if(allD4Done)html+=`<div style="padding:var(--sp3);border-radius:var(--r-lg);background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;text-align:center;font-family:var(--font-display);font-weight:700;font-size:.88rem;margin-bottom:var(--sp4);animation:fadeIn .3s">💪 All Daily 4 Complete! Amazing work today, Mateen!</div>`;
+html+=`</div>`;
 
 // Namaz
 html+=`<div class="namaz-sec stag" style="animation-delay:400ms"><div class="sec-hdr"><h2>🕌 Namaz</h2><span class="badge">${namazDone}/5</span></div><div class="namaz-dots">`;
@@ -781,6 +848,82 @@ const tasks=sGet('zp_tasks',[]),d4=tasks.filter(t=>t.isDailyFour),allDone=d4.eve
 toast('Saved ✅');if(allDone&&d4.length>0)setTimeout(fireConfetti,300);renderHome()}
 function toggleNamaz(pr){const st=sGet('zp_namaz_daily',{date:todayStr()});const s=st[pr]||{prayed:false,locked:false};if(s.locked)return;s.prayed=!s.prayed;st[pr]=s;sSet('zp_namaz_daily',st);renderHome()}
 function saveNamaz(){const st=sGet('zp_namaz_daily',{date:todayStr()});['fajr','zuhr','asr','maghrib','isha'].forEach(p=>{if(st[p]&&st[p].prayed)st[p].locked=true});sSet('zp_namaz_daily',st);toast('Alhamdulillah ✅');renderHome()}
+
+function toggleD4Menu(id,btn){
+closeDD();if(openDD===id){openDD=null;return}openDD=id;
+const card=btn.closest('.d4-card');
+const dd=document.createElement('div');dd.className='tc-dropdown';dd.style.top='36px';dd.style.right='8px';
+dd.innerHTML=`<button onclick="closeDD();openD4EditModal('${id}')"><i class="fas fa-pen"></i> Edit</button><button class="del-opt" onclick="closeDD();deleteD4Task('${id}')"><i class="fas fa-trash"></i> Delete</button>`;
+card.appendChild(dd);
+}
+
+function openD4AddModal(){
+const ov=document.getElementById('modal-overlay'),box=document.getElementById('modal-box');
+box.innerHTML=`<h3>Add to Daily 4</h3>
+<div class="mf"><label>Task Title *</label><input id="d4-title" placeholder="What's non-negotiable?"></div>
+<div class="mf"><label>Time</label><input type="time" id="d4-time"></div>
+<div class="mf"><label>Emoji / Icon</label><input id="d4-icon" value="📝" placeholder="📝" style="max-width:80px"></div>
+<div class="mf"><label>Category</label><div class="pills">${['learning','business','social','personal','tech','career'].map(c=>`<button class="pill ${c==='personal'?'on':''}" data-v="${c}" onclick="pillSel(this)">${c}</button>`).join('')}</div></div>
+<div class="mf"><label>Note (optional)</label><textarea id="d4-note" rows="2" placeholder="Any details..."></textarea></div>
+<div class="m-actions"><button class="btn-cancel" onclick="closeModal()">Cancel</button><button class="btn-ok" onclick="saveD4Add()">Add to Daily 4</button></div>`;
+ov.classList.add('open');
+}
+
+function saveD4Add(){
+const title=document.getElementById('d4-title').value.trim();
+if(!title){toast('Title is required');return}
+const time=document.getElementById('d4-time').value||'';
+const icon=document.getElementById('d4-icon').value||'📝';
+const category=document.querySelector('#modal-box .pills .pill.on')?.dataset.v||'personal';
+const notes=document.getElementById('d4-note').value||'';
+const tasks=sGet('zp_tasks',[]);
+tasks.push({id:genId(),title,time,duration:30,category,priority:'high',icon,type:'daily',completed:false,completedAt:null,isDailyFour:true,notes});
+sSet('zp_tasks',tasks);logAct('task_added','Daily 4: '+title);closeModal();toast('Added to Daily 4 ✅');renderHome();
+}
+
+function openD4EditModal(id){
+const tasks=sGet('zp_tasks',[]);const tk=tasks.find(t=>t.id===id);if(!tk)return;
+const ov=document.getElementById('modal-overlay'),box=document.getElementById('modal-box');
+const cats=['learning','business','social','personal','tech','career'];
+box.innerHTML=`<h3>Edit Daily 4 Task</h3>
+<div class="mf"><label>Task Title *</label><input id="d4e-title" value="${tk.title}"></div>
+<div class="mf"><label>Time</label><input type="time" id="d4e-time" value="${tk.time||''}"></div>
+<div class="mf"><label>Emoji / Icon</label><input id="d4e-icon" value="${tk.icon||'📝'}" style="max-width:80px"></div>
+<div class="mf"><label>Category</label><div class="pills">${cats.map(c=>`<button class="pill ${tk.category===c?'on':''}" data-v="${c}" onclick="pillSel(this)">${c}</button>`).join('')}</div></div>
+<div class="mf"><label>Note</label><textarea id="d4e-note" rows="2">${tk.notes||''}</textarea></div>
+<div class="m-actions"><button class="btn-cancel" onclick="closeModal()">Cancel</button><button class="btn-ok" onclick="saveD4Edit('${id}')">Save Changes</button></div>`;
+ov.classList.add('open');
+}
+
+function saveD4Edit(id){
+const title=document.getElementById('d4e-title').value.trim();
+if(!title){toast('Title is required');return}
+const tasks=sGet('zp_tasks',[]);const idx=tasks.findIndex(t=>t.id===id);
+if(idx>=0){
+tasks[idx].title=title;
+tasks[idx].time=document.getElementById('d4e-time').value||'';
+tasks[idx].icon=document.getElementById('d4e-icon').value||'📝';
+tasks[idx].category=document.querySelector('#modal-box .pills .pill.on')?.dataset.v||tasks[idx].category;
+tasks[idx].notes=document.getElementById('d4e-note').value||'';
+sSet('zp_tasks',tasks);logAct('task_updated','Daily 4: '+title);closeModal();toast('Updated ✅');renderHome();
+}}
+
+function deleteD4Task(id){
+const ov=document.getElementById('modal-overlay'),box=document.getElementById('modal-box');
+const tasks=sGet('zp_tasks',[]);const tk=tasks.find(t=>t.id===id);if(!tk)return;
+box.innerHTML=`<div style="text-align:center;padding:var(--sp4)">
+<h3 style="margin-bottom:var(--sp3)">Delete Daily 4 Task?</h3>
+<p style="font-size:.9rem;color:var(--tx2);margin-bottom:var(--sp5)">Delete "${tk.icon} ${tk.title}"? This cannot be undone.</p>
+<div class="m-actions"><button class="btn-cancel" onclick="closeModal()">Cancel</button><button class="btn-del" onclick="confirmDeleteD4('${id}')">Delete</button></div></div>`;
+ov.classList.add('open');
+}
+
+function confirmDeleteD4(id){
+let tasks=sGet('zp_tasks',[]);const tk=tasks.find(t=>t.id===id);
+tasks=tasks.filter(t=>t.id!==id);sSet('zp_tasks',tasks);
+const d4State=sGet('zp_daily4',{date:todayStr(),tasks:{}});delete d4State.tasks[id];sSet('zp_daily4',d4State);
+logAct('task_deleted','Daily 4: '+(tk?.title||''));closeModal();toast('Deleted');renderHome();
+}
 
 /* ===== TASKS VIEW ===== */
 function renderTasks(){
@@ -1010,42 +1153,131 @@ else{obj.id=genId();obj.currentVideo=0;obj.priority=courses.length+1;obj.color='
 sSet('zp_courses',courses);closeModal();toast('Saved');renderCourses()}
 
 /* ===== NOTES ===== */
+const NOTE_TYPES={pinned:{icon:'📌',color:'#f59e0b',label:'Pinned'},code:{icon:'💻',color:'#1e293b',label:'Code'},shortcuts:{icon:'⌨️',color:'#8b5cf6',label:'Shortcuts'},concept:{icon:'💡',color:'#eab308',label:'Concept'},resource:{icon:'🔗',color:'#3b82f6',label:'Resource'},thought:{icon:'💭',color:'#ec4899',label:'Thought'},list:{icon:'📋',color:'#22c55e',label:'List'}};
+let notesFilterType='all',notesSearchQ='';
+
 function renderNotes(){
 const v=document.getElementById('view-notes');let notes=sGet('zp_notes',[]);
+if(notesFilterType!=='all')notes=notes.filter(n=>n.type===notesFilterType);
+if(notesSearchQ){const q=notesSearchQ.toLowerCase();notes=notes.filter(n=>(n.title||'').toLowerCase().includes(q)||(n.content||'').toLowerCase().includes(q))}
 notes.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
 let html=`<div class="sec-hdr"><h2>📝 Notes</h2></div>
-<div style="margin-bottom:var(--sp4)"><input id="note-search" placeholder="Search notes..." style="width:100%;padding:10px 16px;border:1px solid var(--brd);background:var(--srf);border-radius:var(--r-full);font-size:.88rem;color:var(--tx1)" oninput="filterNotes(this.value)"></div>
+<div style="margin-bottom:var(--sp3)"><input id="note-search" placeholder="🔍 Search notes..." value="${notesSearchQ}" style="width:100%;padding:10px 16px;border:1px solid var(--brd);background:var(--srf);border-radius:var(--r-full);font-size:.88rem;color:var(--tx1)" oninput="notesSearchQ=this.value;renderNotes()"></div>
+<div class="notes-filter-row">
+<button class="nf-chip ${notesFilterType==='all'?'on':''}" onclick="notesFilterType='all';renderNotes()">All</button>
+${Object.entries(NOTE_TYPES).map(([k,v])=>`<button class="nf-chip ${notesFilterType===k?'on':''}" onclick="notesFilterType='${k}';renderNotes()">${v.icon} ${v.label}</button>`).join('')}
+</div>
 <div id="notes-list">`;
 notes.forEach((n,i)=>{const d=new Date(n.createdAt||n.updatedAt);
-html+=`<div class="note-card stag" style="animation-delay:${i*40}ms;${n.pinned?'border-color:var(--gold)':''}" onclick="openNoteModal(null,'${n.id}')">
-${n.pinned?'<div style="position:absolute;top:8px;right:8px;font-size:.7rem">📌</div>':''}
-<h4>${n.title||'Untitled'}</h4><p>${(n.content||'').substring(0,100)}</p>
-<div class="nt-time">${d.toLocaleDateString()}</div></div>`});
+const nt=NOTE_TYPES[n.type]||NOTE_TYPES.thought;
+const tags=(n.tags||[]).map(t=>`<span class="nc-tag">${t}</span>`).join('');
+html+=`<div class="note-card ${n.pinned?'pinned':''} ${n.type==='code'?'type-code':''} stag" style="animation-delay:${i*40}ms" data-nid="${n.id}">
+<div class="nc-strip" style="background:${nt.color}"></div>
+<div class="nc-body">
+<div class="nc-type">${nt.icon} ${nt.label}</div>
+<h4>${n.title||'Untitled'}</h4>
+<p>${(n.content||'').substring(0,120)}</p>
+${tags?`<div class="nc-tags">${tags}</div>`:''}
+<div class="nc-footer">
+<span class="nc-date">${d.toLocaleDateString()}</span>
+<div class="nc-actions">
+<button onclick="event.stopPropagation();toggleNotePin('${n.id}')" title="Pin"><i class="fas fa-thumbtack" style="${n.pinned?'color:var(--gold)':''}"></i></button>
+<button onclick="event.stopPropagation();shareNote('${n.id}')" title="Share"><i class="fas fa-share"></i></button>
+<button onclick="event.stopPropagation();copyNoteText('${n.id}')" title="Copy"><i class="fas fa-copy"></i></button>
+<button onclick="event.stopPropagation();deleteNote('${n.id}')" title="Delete"><i class="fas fa-trash" style="color:var(--p-high)"></i></button>
+</div></div></div></div>`});
 if(!notes.length)html+=`<div class="empty"><i class="fas fa-note-sticky"></i><p>No notes yet</p></div>`;
 html+=`</div><button class="fab" onclick="openNoteModal()"><i class="fas fa-plus"></i></button>`;
-v.innerHTML=html}
-function filterNotes(q){const notes=sGet('zp_notes',[]),list=document.getElementById('notes-list');if(!list)return;
-const filtered=notes.filter(n=>(n.title||'').toLowerCase().includes(q.toLowerCase())||(n.content||'').toLowerCase().includes(q.toLowerCase()));
-let html='';filtered.forEach(n=>{const d=new Date(n.createdAt);
-html+=`<div class="note-card" onclick="openNoteModal(null,'${n.id}')"><h4>${n.title||'Untitled'}</h4><p>${(n.content||'').substring(0,100)}</p><div class="nt-time">${d.toLocaleDateString()}</div></div>`});
-if(!filtered.length)html=`<div class="empty"><p>No results</p></div>`;list.innerHTML=html}
+v.innerHTML=html;
+document.querySelectorAll('.note-card[data-nid]').forEach(c=>{c.addEventListener('click',()=>{openNoteModal(null,c.dataset.nid)})});
+}
+
+function toggleNotePin(id){const notes=sGet('zp_notes',[]);const idx=notes.findIndex(n=>n.id===id);if(idx>=0){notes[idx].pinned=!notes[idx].pinned;sSet('zp_notes',notes);renderNotes()}}
+function copyNoteText(id){const notes=sGet('zp_notes',[]);const n=notes.find(x=>x.id===id);if(!n)return;const text=(n.title?n.title+'\n\n':'')+n.content;navigator.clipboard?.writeText(text).then(()=>toast('Copied ✅')).catch(()=>toast('Copy failed'))}
+function shareNote(id){const notes=sGet('zp_notes',[]);const n=notes.find(x=>x.id===id);if(!n)return;const text=(n.title?n.title+'\n\n':'')+n.content;const url='https://wa.me/?text='+encodeURIComponent(text);window.open(url,'_blank')}
+
 function openNoteModal(preset,editId){
 const notes=sGet('zp_notes',[]);const note=editId?notes.find(n=>n.id===editId):null;const isE=!!note;
 const ov=document.getElementById('modal-overlay'),box=document.getElementById('modal-box');
+const curType=isE?(note.type||'thought'):'thought';
+const curTags=isE?(note.tags||[]):[];
+
 box.innerHTML=`<h3>${isE?'Edit':'New'} Note</h3>
-<div class="mf"><label>Title</label><input id="mn-title" value="${isE?note.title||'':preset?.title||''}"></div>
-<div class="mf"><label>Content</label><textarea id="mn-content" rows="6" placeholder="Write...">${isE?note.content||'':preset?.content||''}</textarea></div>
-<div class="m-actions"><button class="btn-cancel" onclick="closeModal()">Cancel</button>
+<div class="mf"><label>Note Type</label>
+<div class="pills" id="mn-type">${Object.entries(NOTE_TYPES).map(([k,v])=>`<button class="pill ${curType===k?'on':''}" data-v="${k}" onclick="pillSel(this)">${v.icon} ${v.label}</button>`).join('')}</div></div>
+<div class="mf"><label>Title</label><input id="mn-title" value="${isE?note.title||'':preset?.title||''}" placeholder="Note title..."></div>
+<div class="mf"><label>Content</label>
+<div class="n-toolbar">
+<button onclick="noteFormat('bold')" title="Bold"><i class="fas fa-bold"></i></button>
+<button onclick="noteFormat('italic')" title="Italic"><i class="fas fa-italic"></i></button>
+<button onclick="noteFormat('ul')" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+<button onclick="noteFormat('ol')" title="Numbered List"><i class="fas fa-list-ol"></i></button>
+<button onclick="noteFormat('code')" title="Code Block"><i class="fas fa-code"></i></button>
+<div class="sep"></div>
+<button onclick="startVoice('mn-content')" title="Voice Input"><i class="fas fa-microphone"></i></button>
+<button onclick="polishNoteGrok()" title="AI Polish"><i class="fas fa-magic"></i></button>
+</div>
+<textarea id="mn-content" rows="8" placeholder="Write your note...">${isE?note.content||'':preset?.content||''}</textarea>
+</div>
+<div id="mn-polish-area"></div>
+<div class="mf"><label>Tags (press Enter to add)</label>
+<div class="tags-input" id="mn-tags-wrap">
+${curTags.map(t=>`<span class="tag-item">${t}<button onclick="this.parentElement.remove()">×</button></span>`).join('')}
+<input id="mn-tag-input" placeholder="Add tag..." onkeydown="if(event.key==='Enter'){event.preventDefault();addNoteTag()}">
+</div></div>
+<div class="m-actions" style="flex-wrap:wrap;gap:var(--sp2)">
+<button class="btn-cancel" onclick="closeModal()">Cancel</button>
 ${isE?`<button class="btn-del" onclick="deleteNote('${note.id}')">Delete</button>`:''}
-<button class="btn-ok" onclick="saveNote('${isE?note.id:''}')">${isE?'Save':'Add'}</button></div>`;
-ov.classList.add('open')}
+${isE?`<button style="padding:var(--sp3);border-radius:var(--r-lg);background:var(--srf2);border:1px solid var(--brd);font-size:.85rem;font-weight:600" onclick="toggleNotePin('${note.id}');closeModal()">${note.pinned?'Unpin':'📌 Pin'}</button>`:''}
+<button class="btn-ok" onclick="saveNote('${isE?note.id:''}')">${isE?'Save':'Add Note'}</button></div>`;
+ov.classList.add('open');
+}
+
+function addNoteTag(){const inp=document.getElementById('mn-tag-input');const val=inp.value.trim();if(!val)return;const wrap=document.getElementById('mn-tags-wrap');const tag=document.createElement('span');tag.className='tag-item';tag.innerHTML=val+'<button onclick="this.parentElement.remove()">×</button>';wrap.insertBefore(tag,inp);inp.value=''}
+
+function noteFormat(type){
+const ta=document.getElementById('mn-content');if(!ta)return;
+const start=ta.selectionStart,end=ta.selectionEnd,sel=ta.value.substring(start,end);
+let insert='';
+if(type==='bold')insert=`**${sel||'bold text'}**`;
+else if(type==='italic')insert=`_${sel||'italic text'}_`;
+else if(type==='ul')insert=sel?sel.split('\n').map(l=>'• '+l).join('\n'):'• item';
+else if(type==='ol')insert=sel?sel.split('\n').map((l,i)=>(i+1)+'. '+l).join('\n'):'1. item';
+else if(type==='code')insert='```\n'+(sel||'code here')+'\n```';
+ta.value=ta.value.substring(0,start)+insert+ta.value.substring(end);
+ta.focus();ta.selectionStart=ta.selectionEnd=start+insert.length;
+}
+
+async function polishNoteGrok(){
+const content=document.getElementById('mn-content').value.trim();
+const isUr=gPrefs().language==='ur';
+if(!content){toast(isUr?'پہلے کچھ لکھیں':'Write something first');return}
+const area=document.getElementById('mn-polish-area');
+area.innerHTML=`<div style="padding:12px;background:var(--srf2);border-radius:12px;font-size:.85rem;color:var(--txm)">🤖 ${isUr?'بہتر بنا رہا ہے...':'Polishing...'}</div>`;
+const p=gPrefs();if(!p.grokApiKey){area.innerHTML=`<div style="padding:12px;background:var(--srf2);border-radius:12px;font-size:.85rem;color:var(--p-high)">${isUr?'API کلید نہیں ملی — سیٹنگز میں ڈالیں':'No API key. Set in Settings.'}</div>`;return}
+const result=await callGroq(p.grokApiKey.trim(),[{role:'user',content:'Polish and format this note nicely. Fix grammar, improve clarity, keep meaning:\n\n"'+content+'"'}],400);
+if(result.ok){const polished=result.reply;
+area.innerHTML=`<div style="padding:12px;background:var(--srf2);border-radius:12px;margin-bottom:12px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div><div style="font-size:.68rem;font-weight:700;color:var(--txm);margin-bottom:4px">BEFORE</div><div style="font-size:.82rem">${content.substring(0,200)}</div></div>
+<div><div style="font-size:.68rem;font-weight:700;color:var(--pri);margin-bottom:4px">AFTER</div><div style="font-size:.82rem">${polished.substring(0,200)}</div></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn-ok" style="flex:1;padding:8px;font-size:.82rem" id="mn-accept-polish">Accept</button><button class="btn-cancel" style="flex:1;padding:8px;font-size:.82rem" onclick="document.getElementById('mn-polish-area').innerHTML=''">Keep Original</button></div></div>`;
+document.getElementById('mn-accept-polish').addEventListener('click',()=>{document.getElementById('mn-content').value=polished;document.getElementById('mn-polish-area').innerHTML=''})}
+else{area.innerHTML=`<div style="padding:12px;background:var(--srf2);border-radius:12px;color:var(--p-high);font-size:.85rem">${result.error}</div>`}
+}
+
 function saveNote(editId){
-const title=document.getElementById('mn-title').value.trim(),content=document.getElementById('mn-content').value;
-if(!title&&!content){toast('Add content');return}
+const title=document.getElementById('mn-title').value.trim();
+const content=document.getElementById('mn-content').value;
+const type=document.querySelector('#mn-type .pill.on')?.dataset.v||'thought';
+const tags=[];document.querySelectorAll('#mn-tags-wrap .tag-item').forEach(t=>tags.push(t.textContent.replace('×','')));
+if(!title&&!content){toast('Add some content');return}
 const notes=sGet('zp_notes',[]);
-if(editId){const idx=notes.findIndex(n=>n.id===editId);if(idx>=0)notes[idx]={...notes[idx],title,content,updatedAt:new Date().toISOString()}}
-else notes.unshift({id:genId(),title,content,pinned:false,createdAt:new Date().toISOString()});
-sSet('zp_notes',notes);closeModal();toast('Saved');renderNotes()}
+if(editId){const idx=notes.findIndex(n=>n.id===editId);if(idx>=0)notes[idx]={...notes[idx],title,content,type,tags,updatedAt:new Date().toISOString()}}
+else notes.unshift({id:genId(),title,content,type,tags,pinned:type==='pinned',createdAt:new Date().toISOString()});
+sSet('zp_notes',notes);logAct('note_saved','Note: '+(title||'Untitled'));closeModal();toast('Saved ✅');renderNotes()}
+
 function deleteNote(id){let notes=sGet('zp_notes',[]);notes=notes.filter(n=>n.id!==id);sSet('zp_notes',notes);closeModal();toast('Deleted');renderNotes()}
 
 /* ===== BRAIN DUMP ===== */
@@ -1053,33 +1285,189 @@ function renderBrainDump(){
 const v=document.getElementById('view-braindump'),dumps=sGet('zp_braindump',[]);
 let html=`<div class="sec-hdr"><h2>🧠 Brain Dump</h2></div>
 <div class="bd-capture"><textarea id="bd-text" placeholder="💭 Drop anything here..." rows="3"></textarea><div class="bd-actions"><button class="bd-mic" onclick="startVoice('bd-text')"><i class="fas fa-microphone"></i></button><button class="bd-save" onclick="saveDump()"><i class="fas fa-paper-plane"></i></button></div></div>`;
-dumps.forEach((d,i)=>{const dt=new Date(d.createdAt);
-html+=`<div class="dump-card stag" style="animation-delay:${i*40}ms"><p style="font-size:.88rem;margin-bottom:8px">${d.text}</p><div style="font-size:.7rem;color:var(--txm)">${dt.toLocaleString()}</div>
+dumps.forEach((d,i)=>{const dt=new Date(d.createdAt);const shortT=d.text.substring(0,45).replace(/'/g,'').replace(/\n/g,' ');
+html+=`<div class="dump-card stag" style="animation-delay:${i*40}ms"><p style="font-size:.88rem;margin-bottom:8px;line-height:1.5">${d.text}</p><div style="font-size:.7rem;color:var(--txm)">${dt.toLocaleString()}</div>
 <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
-<button style="padding:4px 10px;border-radius:99px;background:var(--srf2);border:1px solid var(--brd);font-size:.7rem" onclick="openTaskModal({title:'${d.text.substring(0,50).replace(/'/g,'')}',type:'once'})">As Task</button>
-<button style="padding:4px 10px;border-radius:99px;background:var(--srf2);border:1px solid var(--brd);font-size:.7rem" onclick="openNoteModal({content:'${d.text.replace(/'/g,'')}'})">To Notes</button>
-<button style="padding:4px 10px;border-radius:99px;background:var(--srf2);border:1px solid var(--brd);font-size:.7rem;color:var(--p-high)" onclick="deleteDump('${d.id}')"><i class="fas fa-trash"></i></button></div></div>`});
+<button style="padding:4px 10px;border-radius:99px;background:var(--srf2);border:1px solid var(--brd);font-size:.7rem;font-weight:600" onclick="openTaskModal({title:'${shortT}',type:'once'})"><i class="fas fa-check"></i> Task</button>
+<button style="padding:4px 10px;border-radius:99px;background:var(--srf2);border:1px solid var(--brd);font-size:.7rem;font-weight:600" onclick="openNoteModal({content:'${shortT}'})"><i class="fas fa-note-sticky"></i> Note</button>
+<button style="padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--pri) 10%,transparent);border:1px solid color-mix(in srgb,var(--pri) 30%,transparent);font-size:.7rem;font-weight:600;color:var(--pri)" onclick="grokOrganizeDump('${d.id}')"><i class="fas fa-robot"></i> AI</button>
+<button style="padding:4px 10px;border-radius:99px;background:var(--srf2);border:1px solid var(--brd);font-size:.7rem;color:var(--p-high)" onclick="deleteDump('${d.id}')"><i class="fas fa-trash"></i></button>
+</div><div id="dump-grok-${d.id}"></div></div>`});
 if(!dumps.length)html+=`<div class="empty"><i class="fas fa-brain"></i><p>No thoughts yet</p></div>`;
 v.innerHTML=html}
 function saveDump(){const text=document.getElementById('bd-text').value.trim();if(!text)return;const dumps=sGet('zp_braindump',[]);dumps.unshift({id:genId(),text,status:'raw',createdAt:new Date().toISOString()});sSet('zp_braindump',dumps);document.getElementById('bd-text').value='';toast('💭 Saved!');renderBrainDump()}
 function deleteDump(id){let dumps=sGet('zp_braindump',[]);dumps=dumps.filter(d=>d.id!==id);sSet('zp_braindump',dumps);renderBrainDump()}
 
+async function grokOrganizeDump(dumpId){
+const dumps=sGet('zp_braindump',[]);const dump=dumps.find(d=>d.id===dumpId);if(!dump)return;
+const area=document.getElementById('dump-grok-'+dumpId);if(!area)return;
+const p=gPrefs();const isUr=p.language==='ur';const key=p.grokApiKey?.trim()||'';
+if(!key){area.innerHTML=`<div style="padding:10px;background:var(--srf2);border-radius:10px;margin-top:8px;font-size:.82rem;color:var(--p-high)">${isUr?'API کلید نہیں — سیٹنگز میں ڈالیں':'No API key — set in Settings'}</div>`;return}
+area.innerHTML=`<div style="padding:10px;background:var(--srf2);border-radius:10px;margin-top:8px;font-size:.82rem;color:var(--txm)">🤖 ${isUr?'تجزیہ کر رہا ہے...':'Analyzing...'}</div>`;
+const prompt='Analyze this brain dump thought and organize it:\n"'+dump.text+'"\n\nTell me:\n1. Is this a task, note, idea, or goal?\n2. Category: learning/personal/tech/business/social/career\n3. Priority: high/medium/low\n4. A clean, actionable version\n\n'+(isUr?'اردو میں جواب دیں':'Reply in English')+'. Be brief.';
+const result=await callGroq(key,[{role:'user',content:prompt}],300);
+if(result.ok){const safeT=dump.text.substring(0,40).replace(/'/g,'').replace(/\n/g,' ');
+area.innerHTML=`<div style="padding:12px;background:var(--srf2);border-radius:10px;margin-top:8px">
+<div style="font-size:.7rem;font-weight:700;color:var(--pri);margin-bottom:6px">🤖 ${isUr?'AI کی تجویز':'AI Suggestion'}</div>
+<div style="font-size:.82rem;line-height:1.5">${result.reply.replace(/\n/g,'<br>')}</div>
+<div style="display:flex;gap:6px;margin-top:10px">
+<button style="padding:4px 12px;border-radius:99px;background:var(--pri);color:#fff;font-size:.72rem;font-weight:600" onclick="openTaskModal({title:'${safeT}',type:'once'});this.closest('[id^=dump-grok]').innerHTML=''">${isUr?'ٹاسک بنائیں':'Make Task'}</button>
+<button style="padding:4px 12px;border-radius:99px;background:var(--srf);border:1px solid var(--brd);font-size:.72rem;font-weight:600" onclick="openNoteModal({content:'${safeT}'});this.closest('[id^=dump-grok]').innerHTML=''">${isUr?'نوٹ بنائیں':'Make Note'}</button>
+<button style="padding:4px 12px;border-radius:99px;background:var(--srf);border:1px solid var(--brd);font-size:.72rem" onclick="this.closest('[id^=dump-grok]').innerHTML=''">${isUr?'بند':'Dismiss'}</button>
+</div></div>`;
+const idx=dumps.findIndex(d=>d.id===dumpId);if(idx>=0){dumps[idx].status='organized';sSet('zp_braindump',dumps)}
+}else{area.innerHTML=`<div style="padding:10px;background:var(--srf2);border-radius:10px;margin-top:8px;font-size:.82rem;color:var(--p-high)">${result.error}</div>`}
+}
+
 /* ===== SAVED VIDEOS ===== */
+let svFilterPlatform='all',svFilterCat='all',svFilterCourse='all',svSearchQ='';
+const SV_PLATFORMS={YouTube:{color:'#dc2626',bg:'#fee2e2',cls:'sv-plat-yt',icon:'▶️'},Instagram:{color:'#be185d',bg:'#fce7f3',cls:'sv-plat-ig',icon:'📸'},TikTok:{color:'#e2e8f0',bg:'#1e293b',cls:'sv-plat-tt',icon:'🎵'},Facebook:{color:'#2563eb',bg:'#dbeafe',cls:'sv-plat-fb',icon:'👤'},Twitter:{color:'#1d9bf0',bg:'#dbeafe',cls:'sv-plat-tw',icon:'🐦'},Link:{color:'var(--txm)',bg:'var(--srf2)',cls:'sv-plat-other',icon:'🔗'}};
+const SV_CATEGORIES=['General','Course Material','Tutorial','Inspiration','Entertainment','Reference'];
+
 function renderSavedVideos(){
-const v=document.getElementById('view-savedvideos'),vids=sGet('zp_savedvideos',[]);
-let html=`<div class="sec-hdr"><h2>🎬 Saved Videos</h2></div>
-<div style="display:flex;gap:8px;margin-bottom:var(--sp4)"><input id="sv-url" placeholder="Paste video URL..." style="flex:1;padding:10px;border:1px solid var(--brd);background:var(--srf);border-radius:var(--r-md);font-size:.85rem"><button onclick="saveVideoFromURL()" style="padding:10px 16px;background:var(--pri);color:#fff;border-radius:var(--r-md);font-size:.85rem">Save</button></div>`;
-vids.forEach(vid=>{
-const isYT=vid.url?.includes('youtube');
-const thumb=isYT&&vid.videoId?`<img src="https://img.youtube.com/vi/${vid.videoId}/mqdefault.jpg">`:`<span class="sv-pi">${vid.url?.includes('instagram')?'📸':vid.url?.includes('tiktok')?'🎵':'🔗'}</span>`;
-html+=`<div class="sv-card"><div class="sv-thumb">${thumb}</div><div class="sv-info"><h5>${vid.title||'Untitled'}</h5><p>${vid.platform||'Link'} • ${new Date(vid.savedAt).toLocaleDateString()}</p></div><div class="sv-actions"><button onclick="window.open('${vid.url}','_blank')"><i class="fas fa-external-link"></i></button><button onclick="deleteVideo('${vid.id}')"><i class="fas fa-trash"></i></button></div></div>`});
-if(!vids.length)html+=`<div class="empty"><i class="fas fa-video"></i><p>No saved videos</p></div>`;
-v.innerHTML=html}
-async function saveVideoFromURL(){const url=document.getElementById('sv-url').value.trim();if(!url)return;let title='',platform='Link',videoId=null;
-if(url.includes('youtube')){platform='YouTube';const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?]+)/);if(m)videoId=m[1];try{const r=await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);if(r.ok){const d=await r.json();title=d.title||''}}catch{}}
-else if(url.includes('instagram'))platform='Instagram';else if(url.includes('tiktok'))platform='TikTok';
-const vids=sGet('zp_savedvideos',[]);vids.unshift({id:genId(),url,title,platform,videoId,savedAt:new Date().toISOString()});sSet('zp_savedvideos',vids);document.getElementById('sv-url').value='';toast('🔗 Saved!');renderSavedVideos()}
-function deleteVideo(id){let vids=sGet('zp_savedvideos',[]);vids=vids.filter(v=>v.id!==id);sSet('zp_savedvideos',vids);renderSavedVideos()}
+const v=document.getElementById('view-savedvideos');
+let vids=sGet('zp_savedvideos',[]);
+const courses=sGet('zp_courses',[]);
+if(svSearchQ){const q=svSearchQ.toLowerCase();vids=vids.filter(x=>(x.title||'').toLowerCase().includes(q)||(x.notes||'').toLowerCase().includes(q))}
+if(svFilterPlatform!=='all')vids=vids.filter(x=>x.platform===svFilterPlatform);
+if(svFilterCat!=='all')vids=vids.filter(x=>(x.category||'General')===svFilterCat);
+if(svFilterCourse!=='all')vids=vids.filter(x=>x.courseId===svFilterCourse);
+
+let html=`<div class="sec-hdr"><h2>🎬 Saved Videos</h2><span class="badge">${vids.length}</span></div>`;
+
+html+=`<div class="sv-add-section">
+<h4>Save a Video</h4>
+<div class="mf"><input id="sv-url" placeholder="Paste any video URL (YouTube, Instagram, TikTok, Facebook, Twitter)..." style="padding:10px;border:1px solid var(--brd);background:var(--srf2);border-radius:var(--r-md);font-size:.85rem"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div class="mf" style="flex:1;min-width:120px"><label>Category</label><select id="sv-cat" style="padding:8px;border:1px solid var(--brd);background:var(--srf2);border-radius:var(--r-md);font-size:.82rem;width:100%">${SV_CATEGORIES.map(c=>`<option>${c}</option>`).join('')}</select></div>
+<div class="mf" style="flex:1;min-width:120px"><label>Link to Course</label><select id="sv-course" style="padding:8px;border:1px solid var(--brd);background:var(--srf2);border-radius:var(--r-md);font-size:.82rem;width:100%"><option value="">None</option>${courses.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join('')}</select></div>
+</div>
+<div class="mf"><label>Notes (optional)</label><input id="sv-notes" placeholder="Quick notes..." style="padding:8px;border:1px solid var(--brd);background:var(--srf2);border-radius:var(--r-md);font-size:.82rem"></div>
+<button onclick="saveVideoFromURL()" style="width:100%;padding:10px;background:var(--pri);color:#fff;border-radius:var(--r-lg);font-weight:700;font-size:.88rem">💾 Save Video</button>
+</div>`;
+
+html+=`<div style="margin-bottom:var(--sp3)"><input placeholder="🔍 Search videos..." value="${svSearchQ}" style="width:100%;padding:10px 16px;border:1px solid var(--brd);background:var(--srf);border-radius:var(--r-full);font-size:.85rem" oninput="svSearchQ=this.value;renderSavedVideos()"></div>`;
+
+html+=`<div class="sv-filters">
+<button class="nf-chip ${svFilterPlatform==='all'?'on':''}" onclick="svFilterPlatform='all';renderSavedVideos()">All</button>
+${Object.keys(SV_PLATFORMS).map(p=>`<button class="nf-chip ${svFilterPlatform===p?'on':''}" onclick="svFilterPlatform='${p}';renderSavedVideos()">${SV_PLATFORMS[p].icon} ${p}</button>`).join('')}
+</div>`;
+
+html+=`<div class="sv-filters">
+${SV_CATEGORIES.map(c=>`<button class="nf-chip ${svFilterCat===c?'on':''}" onclick="svFilterCat='${c}';renderSavedVideos()">${c}</button>`).join('')}
+<button class="nf-chip ${svFilterCat==='all'?'on':''}" onclick="svFilterCat='all';renderSavedVideos()">All Cat</button>
+</div>`;
+
+if(courses.length>0){
+html+=`<div class="sv-filters">
+<button class="nf-chip ${svFilterCourse==='all'?'on':''}" onclick="svFilterCourse='all';renderSavedVideos()">All Courses</button>
+${courses.filter(c=>c.status==='active').map(c=>`<button class="nf-chip ${svFilterCourse===c.id?'on':''}" onclick="svFilterCourse='${c.id}';renderSavedVideos()">${c.icon} ${c.name.substring(0,15)}</button>`).join('')}
+</div>`;
+}
+
+vids.forEach((vid,i)=>{
+const plat=SV_PLATFORMS[vid.platform]||SV_PLATFORMS.Link;
+const isYT=vid.platform==='YouTube';
+const thumb=isYT&&vid.videoId?`<img src="https://img.youtube.com/vi/${vid.videoId}/mqdefault.jpg" alt="">`:`<span class="sv-pi">${plat.icon}</span>`;
+const linkedCourse=vid.courseId?courses.find(c=>c.id===vid.courseId):null;
+const stripColor=vid.platform==='YouTube'?'#dc2626':vid.platform==='Instagram'?'#e1306c':vid.platform==='TikTok'?'#010101':vid.platform==='Facebook'?'#1877f2':vid.platform==='Twitter'?'#1d9bf0':'var(--brd)';
+
+html+=`<div class="sv-card stag" style="animation-delay:${i*40}ms">
+<div class="sv-card-strip" style="background:${stripColor}"></div>
+<div class="sv-card-body">
+<div class="sv-thumb">${thumb}</div>
+<div class="sv-info">
+<h5>${vid.title||'Untitled'}</h5>
+<p><span class="sv-plat ${plat.cls}">${plat.icon} ${vid.platform}</span>${vid.category&&vid.category!=='General'?`<span>${vid.category}</span>`:''} • ${new Date(vid.savedAt).toLocaleDateString()}</p>
+</div>
+<div class="sv-actions">
+<button onclick="window.open('${vid.url}','_blank')" title="Play"><i class="fas fa-play" style="color:var(--pri)"></i></button>
+<button onclick="openEditVideoModal('${vid.id}')" title="Edit"><i class="fas fa-pen"></i></button>
+<button onclick="deleteVideo('${vid.id}')" title="Delete"><i class="fas fa-trash" style="color:var(--p-high)"></i></button>
+</div>
+</div>
+${linkedCourse?`<div class="sv-card-meta"><span>📚 ${linkedCourse.icon} ${linkedCourse.name}</span></div>`:''}
+${vid.notes?`<div class="sv-note">"${vid.notes}"</div>`:''}
+</div>`;
+});
+
+if(!vids.length)html+=`<div class="empty"><i class="fas fa-video"></i><p>No saved videos yet</p></div>`;
+v.innerHTML=html;
+}
+
+function detectPlatform(url){
+if(!url)return'Link';
+if(url.includes('youtube.com')||url.includes('youtu.be'))return'YouTube';
+if(url.includes('instagram.com'))return'Instagram';
+if(url.includes('tiktok.com'))return'TikTok';
+if(url.includes('facebook.com')||url.includes('fb.watch'))return'Facebook';
+if(url.includes('twitter.com')||url.includes('x.com'))return'Twitter';
+return'Link';
+}
+
+function extractYTId(url){const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&?/]+)/);return m?m[1]:null}
+
+async function saveVideoFromURL(){
+const url=document.getElementById('sv-url').value.trim();
+if(!url){toast('Paste a URL first');return}
+const category=document.getElementById('sv-cat')?.value||'General';
+const courseId=document.getElementById('sv-course')?.value||'';
+const notes=document.getElementById('sv-notes')?.value||'';
+const platform=detectPlatform(url);
+let title='',videoId=null;
+
+if(platform==='YouTube'){
+videoId=extractYTId(url);
+try{const r=await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);if(r.ok){const d=await r.json();title=d.title||''}}catch{}
+}
+
+const vids=sGet('zp_savedvideos',[]);
+vids.unshift({id:genId(),url,title,platform,videoId,category,courseId:courseId||null,notes,savedAt:new Date().toISOString()});
+sSet('zp_savedvideos',vids);
+document.getElementById('sv-url').value='';
+document.getElementById('sv-notes').value='';
+logAct('video_saved','Saved: '+(title||url.substring(0,30)));
+toast('🔗 Video saved!');
+renderSavedVideos();
+}
+
+function openEditVideoModal(id){
+const vids=sGet('zp_savedvideos',[]);
+const vid=vids.find(x=>x.id===id);
+if(!vid)return;
+const courses=sGet('zp_courses',[]);
+const ov=document.getElementById('modal-overlay'),box=document.getElementById('modal-box');
+box.innerHTML=`<h3>Edit Video</h3>
+<div class="mf"><label>Title</label><input id="sve-title" value="${(vid.title||'').replace(/"/g,'&quot;')}" placeholder="Video title..."></div>
+<div class="mf"><label>URL</label><input id="sve-url" value="${vid.url||''}" disabled style="opacity:.6"></div>
+<div class="mf"><label>Category</label><select id="sve-cat" style="padding:8px;border:1px solid var(--brd);background:var(--srf2);border-radius:var(--r-md);font-size:.82rem;width:100%">${SV_CATEGORIES.map(c=>`<option ${(vid.category||'General')===c?'selected':''}>${c}</option>`).join('')}</select></div>
+<div class="mf"><label>Link to Course</label><select id="sve-course" style="padding:8px;border:1px solid var(--brd);background:var(--srf2);border-radius:var(--r-md);font-size:.82rem;width:100%"><option value="">None</option>${courses.map(c=>`<option value="${c.id}" ${vid.courseId===c.id?'selected':''}>${c.icon} ${c.name}</option>`).join('')}</select></div>
+<div class="mf"><label>Notes</label><textarea id="sve-notes" rows="3" placeholder="Notes about this video...">${vid.notes||''}</textarea></div>
+<div class="m-actions"><button class="btn-cancel" onclick="closeModal()">Cancel</button><button class="btn-del" onclick="deleteVideo('${id}');closeModal()">Delete</button><button class="btn-ok" onclick="saveEditVideo('${id}')">Save</button></div>`;
+ov.classList.add('open');
+}
+
+function saveEditVideo(id){
+const vids=sGet('zp_savedvideos',[]);
+const idx=vids.findIndex(x=>x.id===id);
+if(idx<0)return;
+vids[idx].title=document.getElementById('sve-title').value.trim();
+vids[idx].category=document.getElementById('sve-cat').value;
+vids[idx].courseId=document.getElementById('sve-course').value||null;
+vids[idx].notes=document.getElementById('sve-notes').value;
+sSet('zp_savedvideos',vids);
+closeModal();toast('Updated ✅');renderSavedVideos();
+}
+
+function deleteVideo(id){
+let vids=sGet('zp_savedvideos',[]);
+const vid=vids.find(x=>x.id===id);
+vids=vids.filter(x=>x.id!==id);
+sSet('zp_savedvideos',vids);
+logAct('video_deleted','Deleted: '+(vid?.title||'video'));
+toast('Deleted');
+renderSavedVideos();
+}
 
 /* ===== REPORTS ===== */
 function renderReports(){
