@@ -1,8 +1,6 @@
-const CACHE = 'zindagi-pro-v2';
+const CACHE = 'zindagi-pro-v3';
 const ASSETS = [
   './index.html',
-  './style.css',
-  './script.js',
   './manifest.json'
 ];
 
